@@ -27,22 +27,24 @@ public:
 class HumanPlayer:public Player{
 public:
     HumanPlayer(string name,Color color):Player(name,color){}
-    PlayerType getType() override{ return PlayerType::HUMAN; }
+    PlayerType getType() override{ 
+        return PlayerType::HUMAN; 
+    }
 };
 class ComputerPlayer:public Player{
 public:
     ComputerPlayer(string name,Color color):Player(name,color){}
-    PlayerType getType() override{ return PlayerType::COMPUTER; }
+    PlayerType getType() override{ 
+        return PlayerType::COMPUTER; 
+    }
 };
 
 class PlayerFactory{
 public:
     static Player* createPlayer(PlayerType type,string name,Color color){
         switch(type){
-            case PlayerType::HUMAN:
-                return new HumanPlayer(name,color);
-            case PlayerType::COMPUTER:
-                return new ComputerPlayer(name,color);
+            case PlayerType::HUMAN: return new HumanPlayer(name,color);
+            case PlayerType::COMPUTER: return new ComputerPlayer(name,color);
             default:
                 return nullptr;
         }
